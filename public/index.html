@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interação Backend</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Envie uma mensagem</h1>
+        <div class="input-group">
+            <input type="text" id="mensagemInput" placeholder="Digite sua mensagem aqui...">
+            <button id="enviarBtn">Enviar</button>
+        </div>
+        <div id="loading" class="hidden">Enviando...</div>
+        <div id="resultado" class="hidden">
+            <h2>Resposta do Servidor:</h2>
+            <pre id="jsonOutput"></pre>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
