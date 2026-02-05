@@ -24,15 +24,18 @@ async function enviarMensagem() {
     resultado.classList.add('hidden');
 
     try {
-        const response = await fetch('http://localhost:3000/api/mensagem', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ mensagem })
-        });
+        // SIMULAÇÃO DE BACKEND (Já que o servidor não está rodando)
+        // const response = await fetch('/api/mensagem', ...);
 
-        const data = await response.json();
+        // Simula um delay de rede de 500ms
+        await new Promise(resolve => setTimeout(resolve, 500));
+
+        // Mock da resposta que o servidor daria
+        const data = {
+            resposta: `Você disse: "${mensagem}"`,
+            data: new Date().toLocaleString(),
+            status: 'sucesso'
+        };
 
         loading.classList.add('hidden');
         resultado.classList.remove('hidden');
@@ -44,5 +47,8 @@ async function enviarMensagem() {
         console.error('Erro:', error);
         loading.classList.add('hidden');
         alert('Ocorreu um erro ao conectar com o servidor.');
+        document.getElementById('mensagemInput').focus();
     }
+    document.getElementById('mensagemInput').focus();
+    document.getElementById('mensagemInput').focus();
 }
